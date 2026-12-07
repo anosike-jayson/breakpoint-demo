@@ -1,4 +1,3 @@
-/** Records successful payments in the ledger, once per provider reference. */
 export function handleWebhook(event, ledger) {
   if (event.type !== 'charge.success') return 'ignored';
   const { reference, amount, currency } = event.data;
