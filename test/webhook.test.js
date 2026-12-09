@@ -16,3 +16,9 @@ test('ignores other events', () => {
   assert.equal(handleWebhook({ type: 'transfer.success', data: {} }, ledger), 'ignored');
   assert.equal(ledger.size, 0);
 });
+
+test('ignores payments without a reference', () => {
+  const ledger = new Map();
+  assert.equal(handleWebhook({ type: 'charge.success', data: { amount: 500000, currency: 'NGN' } }, ledger), 'ignored');
+  assert.equal(ledger.size, 0);
+});
